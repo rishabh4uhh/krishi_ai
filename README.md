@@ -1,4 +1,5 @@
 # Krishi-AI
+https://krishi-ai-phi.vercel.app/
 
 Krishi-AI is a full-stack agricultural assistant that helps users identify crop issues, receive weather-informed guidance, and interact with an AI-powered farming chatbot.
 
