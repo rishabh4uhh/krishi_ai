@@ -87,4 +87,3 @@ http://localhost:3000
 ## License
 
 This project is intended for educational and demonstration purposes.
-# KRISHIAI

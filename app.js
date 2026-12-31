@@ -1,5 +1,6 @@
 const state = {
   apiKey: localStorage.getItem("krishi_gemini_api_key") || "",
+  hasServerKey: false,
   currentLanguage: "en",
   selectedImageBase64: null,
   selectedImageMimeType: null,
@@ -56,7 +57,7 @@ const TRANSLATIONS = {
     chatHeading: "Ask Yaksha (Agri-Expert)",
     chatSub: "Conversational AI assistant for MP Agriculture",
     chatWelcome:
-      "Welcome to Krishi-AI. I can assist you with MP soil preparation, soybean/wheat crop cycles, and organic pest control in Hindi, Punjabi, or English. How can I support you today?",
+      "Welcome to Krishi-AI. I can assist you with MP soil preparation, soybean/wheat crop cycles, and organic pest control in Hindi or English. How can I support you today?",
     settingsTitle: "API Configuration",
     settingsInstruction:
       "Please provide your Google Gemini API Key to enable diagnostic scanning and conversational chat services. The key is stored locally in your browser cache.",
@@ -116,7 +117,7 @@ const TRANSLATIONS = {
     chatHeading: "यक्ष से पूछें (कृषि विशेषज्ञ)",
     chatSub: "मध्य प्रदेश कृषि के लिए संवादात्मक एआई सहायक",
     chatWelcome:
-      "कृषि-AI में आपका स्वागत है। मैं हिंदी, पंजाबी या अंग्रेजी में मध्य प्रदेश की मिट्टी की तैयारी, सोयाबीन/गेहूं चक्र और जैविक कीट नियंत्रण में आपकी सहायता कर सकता हूँ। आज मैं आपकी क्या मदद करूँ?",
+      "कृषि-AI में आपका स्वागत है। मैं हिंदी या अंग्रेजी में मध्य प्रदेश की मिट्टी की तैयारी, सोयाबीन/गेहूं चक्र और जैविक कीट नियंत्रण में आपकी सहायता कर सकता हूँ। आज मैं आपकी क्या मदद करूँ?",
     settingsTitle: "एपीआई कॉन्फ़िगरेशन",
     settingsInstruction:
       "डायलॉग स्कैनिंग और चैट सेवाओं को सक्षम करने के लिए कृपया अपनी Google Gemini API कुंजी दर्ज करें। कुंजी आपके ब्राउज़र कैश में सुरक्षित रहती है।",
@@ -151,67 +152,6 @@ const TRANSLATIONS = {
         "मालवा में शुष्क मौसम। सोयाबीन और दालों की बुवाई के लिए भूमि तैयार करें। जैविक खाद डालें और मिट्टी की नमी पर नजर रखें।",
       jabalpur:
         "भारी वर्षा की चेतावनी। धान की नर्सरियों में उचित जल निकासी सुनिश्चित करें। सूखे दौर की वापसी से पहले कीटनाशकों के छिड़काव से बचें।",
-    },
-  },
-  pa: {
-    appTitle: "ਕ੍ਰਿਸ਼ੀ-AI",
-    appBadge: "ਅੰਨਮ.AI ਪ੍ਰੋਜੈਕਟ ਪਹਿਲ",
-    diagnosticsHeading: "ਫ਼ਸਲ ਸਿਹਤ ਸਕੈਨਰ",
-    diagnosticsSub: "ਤੁਰੰਤ ਜੈਵਿਕ ਨਿਦਾਨ ਲਈ ਪੱਤੇ ਦੀ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ",
-    uploadMain:
-      'ਫ਼ਸਲ ਦੀ ਫੋਟੋ ਇੱਥੇ ਖਿੱਚੋ ਜਾਂ <span class="highlight">ਲੱਭੋ</span>',
-    uploadSub: "5MB ਤੱਕ JPG, PNG, WEBP ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ",
-    analyzeBtn: "ਫ਼ਸਲ ਦੀ ਸਿਹਤ ਦੀ ਜਾਂਚ ਕਰੋ",
-    analyzeBtnLoading: "ਪੌਦੇ ਦੇ ਸੈੱਲਾਂ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...",
-    resultTitle: "ਨਿਦਾਨ ਮੁਲਾਂਕਣ",
-    organicTitle: "ਜੈਵਿਕ ਉਪਚਾਰ",
-    chemicalTitle: "ਰਸਾਇਣਕ ਰੋਕਥਾਮ",
-    preventativeTitle: "ਬਚਾਅ ਦੇ ਉਪਾਅ",
-    advisoryHeading: "ਸਮਾਰਟ ਮੌਸਮ ਸਲਾਹ",
-    advisorySub: "ਭੋਪਾਲ ਖੇਤਰ, ਮੱਧ ਪ੍ਰਦੇਸ਼",
-    tempLabel: "ਤਾਪਮਾਨ",
-    humidityLabel: "ਨਮੀ",
-    conditionLabel: "ਹਾਲਤ",
-    advisorTipTitle: "ਫ਼ਸਲ ਸਲਾਹ",
-    chatHeading: "ਯਕਸ਼ ਨੂੰ ਪੁੱਛੋ (ਖੇਤੀਬਾੜੀ ਮਾਹਿਰ)",
-    chatSub: "ਮੱਧ ਪ੍ਰਦੇਸ਼ ਖੇਤੀਬਾੜੀ ਲਈ ਗੱਲਬਾਤ ਕਰਨ ਵਾਲਾ ਏਆਈ ਸਹਾਇਕ",
-    chatWelcome:
-      "ਕ੍ਰਿਸ਼ੀ-AI ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ। ਮੈਂ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਮੱਧ ਪ੍ਰਦੇਸ਼ ਦੀ ਮਿੱਟੀ ਤਿਆਰ ਕਰਨ, ਸੋਇਆਬੀਨ/ਕਣਕ ਦੇ ਚੱਕਰ ਅਤੇ ਜੈਵਿਕ ਰੋਕਥਾਮ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰਾਂ?",
-    settingsTitle: "API ਸੰਰਚਨਾ",
-    settingsInstruction:
-      "ਨਿਦਾਨ ਸਕੈਨਿੰਗ ਅਤੇ ਚੈਟ ਸੇਵਾਵਾਂ ਨੂੰ ਚਾਲੂ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ Google Gemini API ਕੁੰਜੀ ਦਰਜ ਕਰੋ। ਇਹ ਕੁੰਜੀ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਕੈਸ਼ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਰਹੇਗੀ।",
-    apiKeyLabel: "Gemini API ਕੁੰਜੀ",
-    saveSettingsBtn: "ਸੈਟਿੰਗਾਂ ਸੁਰੱਖਿਅਤ ਕਰੋ",
-    toastKeySaved: "API ਕੁੰਜੀ ਸਫਲਤਾਪੂਰਵਕ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ!",
-    toastKeyMissing:
-      "ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ Gemini API ਕੁੰਜੀ ਦਰਜ ਕਰੋ।",
-    toastNoImage: "ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚ ਲਈ ਇੱਕ ਫ਼ਸਲ ਦੀ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ।",
-    toastScanSuccess: "ਬਿਮਾਰੀ ਦਾ ਨਿਦਾਨ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਹੋਇਆ!",
-    toastScanFailed:
-      "ਫੋਟੋ ਦੀ ਜਾਂਚ ਕਰਨ ਵਿੱਚ ਅਸਫਲ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ API ਕੁੰਜੀ ਅਤੇ ਇੰਟਰਨੈਟ ਦੀ ਜਾਂਚ ਕਰੋ।",
-    toastSpeakStart: "ਨਤੀਜਾ ਪੜ੍ਹ ਕੇ ਸੁਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...",
-    toastSpeakStop: "ਆਵਾਜ਼ ਬੰਦ ਕਰ ਦਿੱਤੀ ਗਈ ਹੈ।",
-    toastSpeechNotSupported: "ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸਪੀਚ ਸਿੰਥੇਸਿਸ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ।",
-    toastSpeechInputNotSupported:
-      "ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸਪੀਚ ਰਿਕੋਗਨੀਸ਼ਨ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ।",
-    toastListening: "ਸੁਣ ਰਿਹਾ ਹਾਂ... ਬੋਲੋ ਜੀ।",
-    toastListeningStopped: "ਸੁਣਨਾ ਬੰਦ ਕਰ ਦਿੱਤਾ ਗਿਆ।",
-    toastImageReady: "ਫੋਟੋ ਸਫਲਤਾਪੂਰਵਕ ਚੁਣੀ ਗਈ।",
-    toastImageRemoved: "ਫੋਟੋ ਹਟਾਈ ਗਈ।",
-    toastNoDiagnosis: "ਨਿਦਾਨ ਸੁਣਨ ਲਈ ਪਹਿਲਾਂ ਫ਼ਸਲ ਦੀ ਫੋਟੋ ਸਕੈਨ ਕਰੋ।",
-    chatPlaceholder: "ਮਿੱਟੀ, ਫ਼ਸਲ, ਬੀਜ ਬਾਰੇ ਪੁੱਛੋ...",
-    speakBtnText: "ਸੁਣੋ",
-    severityLabel: "ਤੀਬਰਤਾ:",
-    healthStatusBadge: "ਬਿਮਾਰੀ ਲੱਭੀ ਗਈ",
-    issueNamePlaceholder: "ਪੱਤੇ ਦਾ ਧੱਬਾ",
-    cropNamePlaceholder: "ਫ਼ਸਲ: ਉਪਲਬਧ ਨਹੀਂ",
-    defaultAdvisories: {
-      bhopal:
-        "ਮਾਨਸੂਨ ਵਿੱਚ ਦੇਰੀ ਦੀ ਚੇਤਾਵਨੀ। ਸੋਇਆਬੀਨ ਅਤੇ ਮੱਕੀ ਦੀ ਬਿਜਾਈ ਉਦੋਂ ਤੱਕ ਮੁਲਤਵੀ ਕਰੋ ਜਦੋਂ ਤੱਕ 50-60 ਮਿਲੀਮੀਟਰ ਮੀਂਹ ਨਾ ਪੈ ਜਾਵੇ, ਤਾਂ ਜੋ ਬੀਜ ਖ਼ਰਾਬ ਹੋਣ ਤੋਂ ਬਚਿਆ ਜਾ ਸਕੇ।",
-      indore:
-        "ਮਾਲਵਾ ਵਿੱਚ ਖੁਸ਼ਕ ਹਾਲਤਾਂ। ਸੋਇਆਬੀਨ ਅਤੇ ਦਾਲਾਂ ਦੀ ਬਿਜਾਈ ਲਈ ਜ਼ਮੀਨ ਤਿਆਰ ਕਰੋ। ਜੈਵਿਕ ਖਾਦ ਪਾਓ ਅਤੇ ਨਮੀ ਦੀ ਨਿਗਰਾਨੀ ਕਰੋ।",
-      jabalpur:
-        "ਭਾਰੀ ਮੀਂਹ ਦਾ ਅਲਰਟ। ਝੋਨੇ ਦੀਆਂ ਨਰਸਰੀਆਂ ਵਿੱਚ ਪਾਣੀ ਦੇ ਨਿਕਾਸ ਦਾ ਉਚਿਤ ਪ੍ਰਬੰਧ ਕਰੋ। ਸੁੱਕੇ ਮੌਸਮ ਤੋਂ ਪਹਿਲਾਂ ਕੀਟਨਾਸ਼ਕਾਂ ਦੇ ਛਿੜਕਾਅ ਤੋਂ ਬਚੋ।",
     },
   },
 };
@@ -285,7 +225,17 @@ const elements = {
   healthStatusBadge: document.getElementById("health-status-badge"),
 };
 
-function init() {
+async function init() {
+  try {
+    const healthRes = await fetch("/api/health");
+    if (healthRes.ok) {
+      const health = await healthRes.json();
+      state.hasServerKey = Boolean(health.hasServerKey);
+    }
+  } catch (_) {
+    // ignore health probe error on initial load
+  }
+
   updateKeyStatusDisplay();
 
   updateUIStrings(state.currentLanguage);
@@ -510,19 +460,13 @@ function updateKeyStatusDisplay() {
   const dict = TRANSLATIONS[state.currentLanguage];
   if (state.apiKey) {
     elements.keyStatus.textContent =
-      state.currentLanguage === "en"
-        ? "✓ Key Saved"
-        : state.currentLanguage === "hi"
-          ? "✓ कुंजी सुरक्षित"
-          : "✓ ਕੁੰਜੀ ਸੁਰੱਖਿਅਤ";
+      state.currentLanguage === "en" ? "✓ Key Saved" : "✓ कुंजी सुरक्षित";
     elements.keyStatus.className = "key-status-indicator saved";
   } else {
     elements.keyStatus.textContent =
       state.currentLanguage === "en"
         ? "✗ No key saved"
-        : state.currentLanguage === "hi"
-          ? "✗ कोई कुंजी नहीं सहेजी गई"
-          : "✗ ਕੋਈ ਕੁੰਜੀ ਨਹੀਂ";
+        : "✗ कोई कुंजी नहीं सहेजी गई";
     elements.keyStatus.className = "key-status-indicator";
   }
 }
@@ -541,16 +485,64 @@ function processFile(file) {
 
   const reader = new FileReader();
   reader.onload = (e) => {
-    state.selectedImageBase64 = e.target.result.split(",")[1];
-    state.selectedImageMimeType = file.type;
+    const rawDataUrl = e.target.result;
+    compressImageDataUrl(rawDataUrl, file.type)
+      .then(({ base64, mimeType, dataUrl }) => {
+        state.selectedImageBase64 = base64;
+        state.selectedImageMimeType = mimeType;
 
-    elements.uploadPreview.src = e.target.result;
-    elements.previewContainer.classList.remove("hidden");
+        elements.uploadPreview.src = dataUrl;
+        elements.previewContainer.classList.remove("hidden");
 
-    checkAnalyzeButtonState();
-    showToast(TRANSLATIONS[state.currentLanguage].toastImageReady);
+        checkAnalyzeButtonState();
+        showToast(TRANSLATIONS[state.currentLanguage].toastImageReady);
+      })
+      .catch(() => {
+        state.selectedImageBase64 = rawDataUrl.split(",")[1];
+        state.selectedImageMimeType = file.type;
+
+        elements.uploadPreview.src = rawDataUrl;
+        elements.previewContainer.classList.remove("hidden");
+
+        checkAnalyzeButtonState();
+        showToast(TRANSLATIONS[state.currentLanguage].toastImageReady);
+      });
   };
   reader.readAsDataURL(file);
+}
+
+function compressImageDataUrl(dataUrl, originalMimeType, maxDimension = 1024, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
+      const width = Math.round(img.width * scale);
+      const height = Math.round(img.height * scale);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        reject(new Error("Canvas unavailable"));
+        return;
+      }
+
+      ctx.drawImage(img, 0, 0, width, height);
+      const targetMime =
+        originalMimeType === "image/png" || originalMimeType === "image/webp"
+          ? "image/jpeg"
+          : originalMimeType || "image/jpeg";
+      const compressedUrl = canvas.toDataURL(targetMime, quality);
+      resolve({
+        base64: compressedUrl.split(",")[1],
+        mimeType: targetMime,
+        dataUrl: compressedUrl,
+      });
+    };
+    img.onerror = () => reject(new Error("Image decode failed"));
+    img.src = dataUrl;
+  });
 }
 
 function clearImageUpload() {
@@ -598,7 +590,7 @@ async function triggerWeatherAIAdvisory(region) {
     const data = weatherDatabase[region];
     const prompt = `You are a professional agricultural meteorologist. Create a short 2-sentence agricultural weather advisory for farmers in ${region.toUpperCase()}, Madhya Pradesh. 
     Current weather condition: Temperature ${data.temp}, Humidity ${data.humidity}, Sky Condition: ${data.condition}. 
-    Provide actionable crop actions in ${state.currentLanguage === "hi" ? "Hindi language" : state.currentLanguage === "pa" ? "Punjabi language" : "English language"}. 
+    Provide actionable crop actions in ${state.currentLanguage === "hi" ? "Hindi language" : "English language"}. 
     Make sure it is concise (max 40 words) and targets Central Indian regional seasonal crops (Soybean, Wheat, Pulses, Gram, Vegetables). Do not include any JSON wrapper.`;
 
     try {
@@ -626,7 +618,7 @@ async function triggerWeatherAIAdvisory(region) {
 async function runCropDiagnosis() {
   const dict = TRANSLATIONS[state.currentLanguage];
 
-  if (!state.apiKey) {
+  if (!state.apiKey && !state.hasServerKey) {
     showToast(dict.toastKeyMissing);
     return;
   }
@@ -650,7 +642,6 @@ async function runCropDiagnosis() {
   const langInstruct = {
     en: "English. Ensure terms like remedies and chemical control instructions are in English.",
     hi: "Hindi (हिंदी). Ensure the entire JSON structure content is translated into Hindi script.",
-    pa: "Punjabi (ਪੰਜਾਬੀ). Ensure the entire JSON structure content is translated into Punjabi script.",
   };
 
   const prompt = `You are an expert plant pathologist and agronomist at IIT Ropar's Annam.AI research lab.
@@ -675,6 +666,9 @@ Your response must strictly conform to this JSON schema:
 
 Do not include any Markdown wrap like \`\`\`json \`\`\`. Just return raw valid JSON.`;
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 45000);
+
   try {
     const response = await fetch("/api/diagnose", {
       method: "POST",
@@ -687,6 +681,7 @@ Do not include any Markdown wrap like \`\`\`json \`\`\`. Just return raw valid J
         selectedImageMimeType: state.selectedImageMimeType,
         apiKey: state.apiKey,
       }),
+      signal: controller.signal,
     });
 
     const data = await response.json();
@@ -701,8 +696,15 @@ Do not include any Markdown wrap like \`\`\`json \`\`\`. Just return raw valid J
     showToast(dict.toastScanSuccess);
   } catch (error) {
     console.error("Diagnosis error:", error);
-    showToast(dict.toastScanFailed);
+    if (error && error.name === "AbortError") {
+      showToast("Diagnosis request timed out. Please try again.");
+    } else if (error && error.message && !error.message.startsWith("HTTP status")) {
+      showToast(error.message);
+    } else {
+      showToast(dict.toastScanFailed);
+    }
   } finally {
+    clearTimeout(timeoutId);
     elements.btnLoader.classList.add("hidden");
     elements.analyzeBtn.disabled = false;
     elements.analyzeBtnText.textContent = dict.analyzeBtn;
@@ -712,19 +714,15 @@ Do not include any Markdown wrap like \`\`\`json \`\`\`. Just return raw valid J
 function renderDiagnosisResults(data) {
   const dict = TRANSLATIONS[state.currentLanguage];
 
-  elements.resultCropName.textContent = `${state.currentLanguage === "en" ? "Crop" : state.currentLanguage === "hi" ? "फसल" : "ਫ਼ਸਲ"}: ${data.crop}`;
+  elements.resultCropName.textContent = `${state.currentLanguage === "en" ? "Crop" : "फसल"}: ${data.crop}`;
   elements.resultIssueName.textContent = data.disease;
   elements.resultSeverity.textContent = data.severity;
 
   const sev = (data.severity || "").toLowerCase();
   elements.resultSeverity.className = "severity-badge";
-  if (sev.includes("high") || sev.includes("उच्च") || sev.includes("ਉੱਚ")) {
+  if (sev.includes("high") || sev.includes("उच्च")) {
     elements.resultSeverity.classList.add("high");
-  } else if (
-    sev.includes("medium") ||
-    sev.includes("मध्यम") ||
-    sev.includes("ਦਰਮਿਆਨਾ")
-  ) {
+  } else if (sev.includes("medium") || sev.includes("मध्यम")) {
     elements.resultSeverity.classList.add("medium");
   } else {
     elements.resultSeverity.classList.add("low");
@@ -767,10 +765,8 @@ function renderDiagnosisResults(data) {
 
   if (state.currentLanguage === "en") {
     state.currentDiagnosisText = `Crop diagnosed is ${data.crop}. Identified condition is ${data.disease} with ${data.severity} severity. Organic remedy: ${organicStr}. Chemical control: ${chemicalStr}. Preventative advice: ${data.preventative}`;
-  } else if (state.currentLanguage === "hi") {
-    state.currentDiagnosisText = `फसल है ${data.crop}। रोग की पहचान की गई है ${data.disease} जो की ${data.severity} स्तर का है। जैविक उपाय: ${organicStr}। रासायनिक उपाय: ${chemicalStr}। निवारक सलाह: ${data.preventative}`;
   } else {
-    state.currentDiagnosisText = `ਫ਼ਸਲ ਹੈ ${data.crop}। ਬਿਮਾਰੀ ਲੱਭੀ ਗਈ ਹੈ ${data.disease} ਜਿਸਦੀ ਤੀਬਰਤਾ ${data.severity} ਹੈ। ਜੈਵਿਕ ਇਲਾਜ: ${organicStr}। ਰਸਾਇਣਕ ਰੋਕਥਾਮ: ${chemicalStr}। ਬਚਾਅ ਦੀ ਸਲਾਹ: ${data.preventative}`;
+    state.currentDiagnosisText = `फसल है ${data.crop}। रोग की पहचान की गई है ${data.disease} जो की ${data.severity} स्तर का है। जैविक उपाय: ${organicStr}। रासायनिक उपाय: ${chemicalStr}। निवारक सलाह: ${data.preventative}`;
   }
 
   elements.resultsContainer.classList.remove("hidden");
@@ -801,11 +797,7 @@ function toggleDiagnosisSpeech() {
     state.speechSynthesisActive = true;
     elements.readAloudBtn.classList.add("speaking");
     elements.speakBtnText.textContent =
-      state.currentLanguage === "en"
-        ? "Stop"
-        : state.currentLanguage === "hi"
-          ? "रोकें"
-          : "ਰੋਕੋ";
+      state.currentLanguage === "en" ? "Stop" : "रोकें";
     showToast(dict.toastSpeakStart);
 
     const utterance = new SpeechSynthesisUtterance(state.currentDiagnosisText);
@@ -815,10 +807,6 @@ function toggleDiagnosisSpeech() {
 
     if (state.currentLanguage === "hi") {
       selectedVoice = voices.find((v) => v.lang.startsWith("hi"));
-    } else if (state.currentLanguage === "pa") {
-      selectedVoice =
-        voices.find((v) => v.lang.startsWith("pa")) ||
-        voices.find((v) => v.lang.startsWith("hi"));
     } else {
       selectedVoice = voices.find((v) => v.lang.startsWith("en"));
     }
@@ -852,7 +840,7 @@ function toggleVoiceInput() {
   if (state.recognitionActive) {
     state.recognition.stop();
   } else {
-    const localeMap = { en: "en-IN", hi: "hi-IN", pa: "pa-IN" };
+    const localeMap = { en: "en-IN", hi: "hi-IN" };
     state.recognition.lang = localeMap[state.currentLanguage];
     state.recognition.start();
   }
@@ -863,7 +851,7 @@ async function handleChatSubmit() {
   const query = elements.chatInput.value.trim();
   if (!query) return;
 
-  if (!state.apiKey) {
+  if (!state.apiKey && !state.hasServerKey) {
     showToast(dict.toastKeyMissing);
     return;
   }
@@ -880,7 +868,7 @@ async function handleChatSubmit() {
 
   const systemPrompt = `You are Yaksha, an expert agriculture chatbot created by IIT Ropar's Vicharanashala Lab under the Annam.AI initiative. 
   Your task is to advise farmers in Madhya Pradesh and Central India about farming practices. 
-  Answer the questions in the user's selected language: ${state.currentLanguage === "hi" ? "Hindi (हिंदी)" : state.currentLanguage === "pa" ? "Punjabi (ਪੰਜਾਬੀ)" : "English"}.
+  Answer the questions in the user's selected language: ${state.currentLanguage === "hi" ? "Hindi (हिंदी)" : "English"}.
   Be direct, helpful, and concise (max 80 words per reply). Provide practical information on soil preparation, sowing dates for major crops like soybean, wheat (Sharbati), pulses, organic composting, fertilizer dosage, crop diseases, and climate actions.`;
 
   try {
@@ -918,8 +906,10 @@ async function handleChatSubmit() {
   } catch (error) {
     console.error("Chatbot API Error:", error);
     removeChatThinkingBubble(thinkingId);
+    const detail =
+      error && error.message ? ` (${error.message})` : "";
     appendChatMessage(
-      "Apologies, I encountered an issue while contacting the server. Please try again later.",
+      `Apologies, I encountered an issue while contacting the server${detail}. Please check your Gemini API key or try again later.`,
       "system",
     );
   }
@@ -969,7 +959,7 @@ async function callGeminiText(prompt) {
     ],
   };
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${state.apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${state.apiKey}`;
 
   const response = await fetch(url, {
     method: "POST",
