@@ -11,7 +11,7 @@ This project combines a frontend web interface with a backend API server. The fr
 
 - Crop image analysis for disease and issue detection
 - Weather-based advisory for selected regions
-- Multilingual support for English, Hindi, and Punjabi
+- Multilingual support for English and Hindi
 - Voice-based output and chat interaction
 - Backend API endpoints for diagnosis, chatbot responses, and advisories
 
@@ -87,3 +87,4 @@ http://localhost:3000
 ## License
 
 This project is intended for educational and demonstration purposes.
+# KRISHIAI
