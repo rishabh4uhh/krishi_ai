@@ -161,6 +161,7 @@ const TRANSLATIONS = {
 const elements = {
   langBtns: document.querySelectorAll(".lang-btn"),
   openSettingsBtn: document.getElementById("open-settings-btn"),
+  footerSettingsBtn: document.getElementById("footer-settings-btn"),
   closeSettingsBtn: document.getElementById("close-settings-btn"),
   saveSettingsBtn: document.getElementById("save-settings-btn"),
   settingsModal: document.getElementById("settings-modal"),
@@ -227,13 +228,74 @@ const elements = {
   healthStatusBadge: document.getElementById("health-status-badge"),
 };
 
+function drawFooterParticles() {
+  const canvas = document.getElementById("footer-particle-canvas");
+  if (!canvas) return;
+
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  const draw = () => {
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+
+    const width = 1600;
+    const height = 680;
+    canvas.width = width;
+    canvas.height = height;
+    context.clearRect(0, 0, width, height);
+
+    const getPeakHeight = (x) =>
+      Math.min(
+        1,
+        Math.exp(-Math.pow((x - 0.46) / 0.028, 2)) * 0.94 +
+          Math.exp(-Math.pow((x - 0.51) / 0.022, 2)) * 0.84 +
+          Math.exp(-Math.pow((x - 0.56) / 0.032, 2)) * 0.72 +
+          Math.exp(-Math.pow((x - 0.4) / 0.045, 2)) * 0.45 +
+          Math.exp(-Math.pow((x - 0.63) / 0.055, 2)) * 0.42 +
+          Math.exp(-Math.pow((x - 0.5) / 0.28, 2)) * 0.22,
+      );
+
+    for (let i = 0; i < 80000; i += 1) {
+      const x = Math.random() * width;
+      const maxH = getPeakHeight(x / width) * height;
+      const rise = Math.pow(Math.random(), 2.7) * maxH;
+      const y = height - rise;
+      const ratio = rise / (maxH || 1);
+
+      let color;
+      if (ratio < 0.45) {
+        color = `rgba(248, 245, 235, ${0.95 - ratio * 0.35})`;
+      } else if (ratio < 0.75) {
+        color = `rgba(205, 224, 195, ${0.65 - ratio * 0.45})`;
+      } else {
+        color = `rgba(154, 196, 165, ${Math.random() * 0.42})`;
+      }
+
+      context.fillStyle = color;
+      context.fillRect(
+        Math.round(x),
+        Math.round(y),
+        1.15,
+        1.15,
+      );
+    }
+  };
+
+  draw();
+  window.addEventListener("resize", draw, { passive: true });
+}
+
 async function init() {
+  drawFooterParticles();
+
   try {
     const healthRes = await fetch("/api/health");
     if (healthRes.ok) {
       const health = await healthRes.json();
       state.hasServerKey = Boolean(health.hasServerKey);
     }
+
   } catch (_) {
     // ignore health probe error on initial load
   }
@@ -246,6 +308,7 @@ async function init() {
 
   [
     elements.openSettingsBtn,
+    elements.footerSettingsBtn,
     elements.closeSettingsBtn,
     elements.saveSettingsBtn,
     elements.removeImgBtn,
