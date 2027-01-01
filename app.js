@@ -1,5 +1,8 @@
 const state = {
-  apiKey: localStorage.getItem("krishi_gemini_api_key") || "",
+  apiKey: (localStorage.getItem("krishi_gemini_api_key") || "").replace(
+    /^["'\s]+|["'\s]+$/g,
+    "",
+  ),
   hasServerKey: false,
   currentLanguage: "en",
   selectedImageBase64: null,
@@ -446,7 +449,7 @@ function closeSettings() {
 }
 
 function saveSettings() {
-  const value = elements.apiKeyInput.value.trim();
+  const value = elements.apiKeyInput.value.replace(/^["'\s]+|["'\s]+$/g, "");
   state.apiKey = value;
   localStorage.setItem("krishi_gemini_api_key", value);
   updateKeyStatusDisplay();
@@ -602,7 +605,7 @@ async function triggerWeatherAIAdvisory(region) {
         body: JSON.stringify({ prompt, apiKey: state.apiKey }),
       });
 
-      const result = await response.json();
+      const result = await parseJsonResponse(response);
       if (response.ok && result.advisory && result.advisory.trim()) {
         elements.weatherAdvisoryText.textContent = result.advisory.trim();
       }
@@ -684,7 +687,7 @@ Do not include any Markdown wrap like \`\`\`json \`\`\`. Just return raw valid J
       signal: controller.signal,
     });
 
-    const data = await response.json();
+    const data = await parseJsonResponse(response);
 
     if (!response.ok || !data.diagnosis) {
       throw new Error(data.error || `HTTP status ${response.status}`);
@@ -891,7 +894,7 @@ async function handleChatSubmit() {
       }),
     });
 
-    const data = await response.json();
+    const data = await parseJsonResponse(response);
 
     if (!response.ok || !data.reply) {
       throw new Error(data.error || `HTTP status ${response.status}`);
@@ -948,6 +951,17 @@ function appendChatThinkingBubble() {
 function removeChatThinkingBubble(id) {
   const el = document.getElementById(id);
   if (el) el.remove();
+}
+
+async function parseJsonResponse(response) {
+  const text = await response.text();
+  try {
+    return JSON.parse(text);
+  } catch (_) {
+    return {
+      error: text ? text.trim().slice(0, 120) : `HTTP status ${response.status}`,
+    };
+  }
 }
 
 async function callGeminiText(prompt) {
