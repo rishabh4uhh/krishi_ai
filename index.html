@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Krishi-AI — AI Crop Diagnostician & Smart Agricultural Advisory</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/krishi-ai-logo.svg">
   
   <meta name="description" content="Krishi-AI - Advanced AI diagnostic system for crop health, real-time localized weather advisory, and speech-enabled expert agricultural chat.">
   <link rel="stylesheet" href="style.css">
@@ -18,18 +20,18 @@
   <header class="app-header">
     <div class="header-container">
       <div class="logo-area">
-        <div class="logo-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-            <path d="M12 2C8 6 6 9 6 12s2 6 6 10c4-4 6-7 6-10s-2-6-6-10z"/>
-          </svg>
-        </div>
+        <img class="logo-icon" src="assets/krishi-ai-logo.svg" alt="Krishi-AI logo">
         <div class="logo-text">
           <h1 id="app-title">Krishi-AI</h1>
         </div>
       </div>
 
       <div class="controls-area">
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#diagnostics">Diagnostics</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#ecosystem">Ecosystem</a>
+        </nav>
         
         <div class="lang-selector">
           <button class="lang-btn active" data-lang="en">EN</button>
@@ -48,14 +50,74 @@
     </div>
   </header>
 
+  <section class="ki-hero" aria-labelledby="ki-hero-title">
+    <div class="ki-orb ki-orb-one"></div>
+    <div class="ki-orb ki-orb-two"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span></span> Digital Crop Diagnostics</div>
+        <h1 id="ki-hero-title">Crop Identification.<br>Pest &amp; Disease Detection.<br>Crop Damage Assessment.</h1>
+        <p>Empowering farmers with advanced computer vision. Instantly identify crops, detect multi-species pests, and assess field-level damage using just a smartphone camera.</p>
+        <div class="hero-actions">
+          <a href="#diagnostics" class="primary-btn">Start crop diagnosis</a>
+          <a href="#how-it-works" class="secondary-btn">See how it works</a>
+        </div>
+        <div class="hero-metrics">
+          <span>Image-Based Diagnosis</span>
+          <span>Weather Advisory</span>
+          <span>Expert Chat Support</span>
+          <span>Multi-Pest Support</span>
+        </div>
+      </div>
+      <div class="hero-phone-wrap" aria-label="Krishi-AI diagnostic mobile preview">
+        <div class="phone-device">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <img class="phone-field" src="assets/field-illustration.svg" alt="Original illustration of an agricultural field">
+            <div class="phone-logo">Krishi<span>-AI</span></div>
+            <div class="phone-crop">
+              <img src="assets/crop-illustration.svg" alt="Original illustration of a hand holding crop">
+            </div>
+            <div class="phone-card">
+              <div><strong>Crop Identification</strong><small>Identify your crop</small></div>
+              <div><strong>Pest &amp; Disease Detection</strong><small>Detect &amp; treat pests</small></div>
+              <div><strong>Crop Damage Assessment</strong><small>Data-driven insights</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-section" id="how-it-works" aria-labelledby="impact-title">
+    <div class="section-shell">
+      <div class="section-heading light">
+        <span>HOW IT WORKS</span>
+        <h2 id="impact-title">From field image to actionable guidance.</h2>
+        <p>Follow a simple workflow designed for fast crop decision support.</p>
+      </div>
+      <div class="impact-grid">
+        <article><strong>01</strong><span>Upload a crop image</span><small>Use a clear photo of the leaf or affected field area.</small></article>
+        <article><strong>02</strong><span>Choose a diagnostic mode</span><small>Select crop ID, pest and disease, or damage assessment.</small></article>
+        <article><strong>03</strong><span>Review the diagnosis</span><small>Check the detected issue, severity, and recommended actions.</small></article>
+        <article><strong>04</strong><span>Get field guidance</span><small>Use weather advice and the expert chat for follow-up decisions.</small></article>
+      </div>
+    </div>
+  </section>
+
   
-  <main class="main-layout container">
+  <main class="main-layout container" id="diagnostics">
     
     
     <div class="grid-container">
       
       
       <section class="section-card left-panel">
+        <div class="diagnostic-modes" role="tablist" aria-label="Diagnostic mode">
+          <button type="button" class="diagnostic-mode active" data-mode="crop" role="tab" aria-selected="true">Crop ID</button>
+          <button type="button" class="diagnostic-mode" data-mode="pest" role="tab" aria-selected="false">Pest &amp; Disease</button>
+          <button type="button" class="diagnostic-mode" data-mode="damage" role="tab" aria-selected="false">Damage Assessment</button>
+        </div>
         <div class="card-header">
           <div class="card-title-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -287,6 +349,26 @@
 
     </div>
   </main>
+
+  <section class="ecosystem-section" id="ecosystem" aria-labelledby="ecosystem-title">
+    <div class="section-shell">
+      <div class="section-heading">
+        <span>INDIGENOUS INNOVATIONS</span>
+        <h2 id="ecosystem-title">Swadeshi <em>AgriTech</em></h2>
+        <p>Homegrown AI products and verifiable data intelligence designed for Indian agriculture.</p>
+      </div>
+      <div class="ecosystem-grid">
+        <article class="ecosystem-card toolkit-card">
+          <span class="ecosystem-label">Crop Intelligence</span>
+          <h3>Crop Health Workspace</h3>
+          <p class="ecosystem-tagline">One workflow for diagnosis and field decisions</p>
+          <p>Combine image-based crop identification, pest and disease detection, damage assessment, weather advisory, and expert guidance in one accessible workspace.</p>
+          <div class="ecosystem-tags"><span>Image Diagnosis</span><span>Damage Assessment</span><span>Smart Advisory</span></div>
+          <a href="#diagnostics">Open the diagnostic workspace</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
   
   <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">

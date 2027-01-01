@@ -8,6 +8,7 @@ const state = {
   selectedImageBase64: null,
   selectedImageMimeType: null,
   selectedRegion: "bhopal",
+  diagnosticMode: "crop",
   chatHistory: [],
   speechSynthesisActive: false,
   recognitionActive: false,
@@ -174,6 +175,7 @@ const elements = {
   analyzeBtn: document.getElementById("analyze-btn"),
   analyzeBtnText: document.getElementById("analyze-btn-text"),
   btnLoader: document.getElementById("btn-loader"),
+  diagnosticModes: document.querySelectorAll(".diagnostic-mode"),
 
   resultsContainer: document.getElementById("results-container"),
   readAloudBtn: document.getElementById("read-aloud-btn"),
@@ -252,7 +254,26 @@ async function init() {
     elements.voiceInputBtn,
     elements.sendBtn,
     ...Array.from(elements.langBtns),
+    ...Array.from(elements.diagnosticModes),
   ].forEach(addInteractiveButtonFeedback);
+
+  elements.diagnosticModes.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.diagnosticMode = button.dataset.mode;
+      elements.diagnosticModes.forEach((modeButton) => {
+        const active = modeButton === button;
+        modeButton.classList.toggle("active", active);
+        modeButton.setAttribute("aria-selected", String(active));
+      });
+
+      const labels = {
+        crop: "Scan Crop Health",
+        pest: "Detect Pest or Disease",
+        damage: "Assess Crop Damage",
+      };
+      elements.analyzeBtnText.textContent = labels[state.diagnosticMode];
+    });
+  });
 
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -643,8 +664,17 @@ async function runCropDiagnosis() {
     hi: "Hindi (हिंदी). Ensure the entire JSON structure content is translated into Hindi script.",
   };
 
+  const modeInstructions = {
+    crop: "Identify the crop and assess its overall health.",
+    pest:
+      "Focus on identifying pests, diseases, and pathogen symptoms visible in the image.",
+    damage:
+      "Focus on crop damage extent, likely cause, affected plant parts, and severity.",
+  };
+
   const prompt = `You are an expert plant pathologist and agronomist.
-Analyze this crop leaf image. You MUST return a JSON response containing crop diagnosis details.
+Analyze this crop leaf or field image. ${modeInstructions[state.diagnosticMode]}
+You MUST return a JSON response containing crop diagnosis details.
 The text output fields MUST be entirely written in ${langInstruct[state.currentLanguage]}.
 
 Your response must strictly conform to this JSON schema:

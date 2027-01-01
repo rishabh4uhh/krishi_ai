@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Original agricultural field illustration</title>
+  <desc id="desc">Sunlit rolling fields with crops and a distant farmhouse.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9f99d"/>
+      <stop offset="1" stop-color="#ecfccb"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#65a30d"/>
+      <stop offset="1" stop-color="#166534"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+  <circle cx="650" cy="95" r="54" fill="#fef08a"/>
+  <path d="M0 250 Q150 150 330 245 T800 220 V520 H0Z" fill="#bbf7d0"/>
+  <path d="M0 310 Q210 210 430 300 T800 270 V520 H0Z" fill="#86efac"/>
+  <path d="M0 360 Q220 255 450 350 T800 315 V520 H0Z" fill="url(#field)"/>
+  <g fill="#14532d" opacity=".75">
+    <path d="M60 520V380l35-20 35 20v140Z"/>
+    <path d="M105 520V350l28-18 28 18v170Z"/>
+    <path d="M690 520V405l30-18 30 18v115Z"/>
+  </g>
+  <g stroke="#bef264" stroke-width="5" opacity=".55">
+    <path d="M0 430 Q180 345 360 430 T800 420"/>
+    <path d="M0 485 Q190 400 390 485 T800 470"/>
+  </g>
+  <rect x="530" y="270" width="92" height="58" rx="4" fill="#fefce8"/>
+  <path d="M515 272l61-44 61 44Z" fill="#92400e"/>
+  <rect x="562" y="294" width="28" height="34" fill="#78350f"/>
+</svg>
