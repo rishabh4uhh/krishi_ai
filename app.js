@@ -39,7 +39,6 @@ const weatherDatabase = {
 const TRANSLATIONS = {
   en: {
     appTitle: "Krishi-AI",
-    appBadge: "Annam.AI Project Initiative",
     diagnosticsHeading: "Crop Health Scanner",
     diagnosticsSub: "Upload leaf photo for instant biological diagnosis",
     uploadMain:
@@ -99,7 +98,6 @@ const TRANSLATIONS = {
   },
   hi: {
     appTitle: "कृषि-AI",
-    appBadge: "अन्नम.AI परियोजना पहल",
     diagnosticsHeading: "फसल स्वास्थ्य स्कैनर",
     diagnosticsSub: "त्वरित जैविक निदान के लिए पत्ते की फोटो अपलोड करें",
     uploadMain:
@@ -201,7 +199,6 @@ const elements = {
   toast: document.getElementById("toast"),
 
   appTitle: document.getElementById("app-title"),
-  appBadge: document.getElementById("app-badge"),
   diagnosticsHeading: document.getElementById("diagnostics-heading"),
   diagnosticsSub: document.getElementById("diagnostics-sub"),
   uploadMainText: document.getElementById("upload-main-text"),
@@ -397,7 +394,6 @@ function updateUIStrings(lang) {
   const dict = TRANSLATIONS[lang];
 
   elements.appTitle.textContent = dict.appTitle;
-  elements.appBadge.textContent = dict.appBadge;
   elements.diagnosticsHeading.textContent = dict.diagnosticsHeading;
   elements.diagnosticsSub.textContent = dict.diagnosticsSub;
   elements.uploadMainText.innerHTML = dict.uploadMain;
@@ -647,7 +643,7 @@ async function runCropDiagnosis() {
     hi: "Hindi (हिंदी). Ensure the entire JSON structure content is translated into Hindi script.",
   };
 
-  const prompt = `You are an expert plant pathologist and agronomist at IIT Ropar's Annam.AI research lab.
+  const prompt = `You are an expert plant pathologist and agronomist.
 Analyze this crop leaf image. You MUST return a JSON response containing crop diagnosis details.
 The text output fields MUST be entirely written in ${langInstruct[state.currentLanguage]}.
 
@@ -869,7 +865,7 @@ async function handleChatSubmit() {
     state.chatHistory.shift();
   }
 
-  const systemPrompt = `You are Yaksha, an expert agriculture chatbot created by IIT Ropar's Vicharanashala Lab under the Annam.AI initiative. 
+  const systemPrompt = `You are Yaksha, an expert agriculture chatbot. 
   Your task is to advise farmers in Madhya Pradesh and Central India about farming practices. 
   Answer the questions in the user's selected language: ${state.currentLanguage === "hi" ? "Hindi (हिंदी)" : "English"}.
   Be direct, helpful, and concise (max 80 words per reply). Provide practical information on soil preparation, sowing dates for major crops like soybean, wheat (Sharbati), pulses, organic composting, fertilizer dosage, crop diseases, and climate actions.`;
