@@ -96,7 +96,9 @@ h5 {
   width: 44px;
   height: 44px;
   object-fit: contain;
+  padding: 10px;
   border-radius: 12px;
+  background: #0f766e;
   box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
   animation: logoPulse 3s infinite ease-in-out;
 }
@@ -1300,15 +1302,26 @@ button.pressed {
 .phone-logo {
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   padding-top: 42px;
-  text-align: center;
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 800;
   color: #064e3b;
 }
 
-.phone-logo span {
+.phone-logo img {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 7px;
+  background: #0f766e;
+}
+
+.phone-logo > span > span {
   color: #10b981;
 }
 
